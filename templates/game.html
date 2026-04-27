@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Company Simulator - 网页版</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/game.css" />
+</head>
+<body>
+  <div class="bg-layer"></div>
+
+  <main class="game-container">
+    <!-- 左侧：公司状态面板 -->
+    <section class="status-panel">
+      <div class="status-header">
+        <h2>🏢 Company Status</h2>
+        <span id="roundCounter">R1</span>
+      </div>
+
+      <div class="status-cards">
+        <div class="card money">
+          <div class="label">💰 资金</div>
+          <div class="value" id="moneyVal">¥100,000</div>
+        </div>
+
+        <div class="card engineers">
+          <div class="label">👨‍💻 工程师</div>
+          <div class="value" id="engineersVal">2 人</div>
+        </div>
+
+        <div class="card progress">
+          <div class="label">📊 产品进度</div>
+          <div class="value" id="progressVal">0%</div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressBar"></div>
+          </div>
+        </div>
+
+        <div class="card valuation">
+          <div class="label">📈 公司估值</div>
+          <div class="value" id="valuationVal">¥1,000,000</div>
+          <div class="target">目标: ¥10,000,000</div>
+        </div>
+      </div>
+
+      <div class="status-footer">
+        <button id="resetBtn" class="btn-small">重新开始</button>
+      </div>
+    </section>
+
+    <!-- 中间：交互区域 -->
+    <section class="dialog-panel">
+      <div class="dialog-header">
+        <h1>🚀 Mini AI Company Simulator</h1>
+      </div>
+
+      <!-- 游戏开始屏 -->
+      <div id="startScreen" class="screen active">
+        <div class="welcome-box">
+          <h2>欢迎，CEO！</h2>
+          <p>你需要在 10 轮内将公司估值提升到 ¥10,000,000</p>
+          <ul>
+            <li>初始资金：¥100,000</li>
+            <li>初始工程师：2 人</li>
+            <li>每轮工资成本：工程师数 × ¥5,000</li>
+          </ul>
+          <button id="startGameBtn" class="btn-large">开始游戏</button>
+        </div>
+      </div>
+
+      <!-- 主游戏屏 -->
+      <div id="gameScreen" class="screen">
+        <div class="messages-container" id="messagesBox">
+          <!-- 角色对话动态生成 -->
+        </div>
+
+        <div class="actions-container">
+          <div class="input-group">
+            <textarea id="decisionInput" placeholder="告诉我你的决策，例如：我想招聘工程师以加快开发进度 / 我们需要融资来增加估值 / 现在专注完成产品..." rows="2"></textarea>
+            <button id="submitDecisionBtn" class="btn-primary">📤 提交决策</button>
+          </div>
+
+          <div id="llmExplanation" class="llm-explanation hidden">
+            <p class="explanation-label">🤖 AI决策：</p>
+            <p id="explanationText"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 游戏结束屏 -->
+      <div id="endScreen" class="screen">
+        <div class="end-box">
+          <div id="endContent"></div>
+          <button id="playAgainBtn" class="btn-large">再来一次</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/game.js"></script>
+</body>
+</html>
+
+<!-- 对话模态框 -->
+<div id="talkModal" class="modal hidden">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3 id="modalTitle">和角色对话</h3>
+      <button id="closeModal" class="close-btn">×</button>
+    </div>
+    <div class="modal-body">
+      <p id="modalRoleIntro"></p>
+      <textarea id="questionInput" placeholder="输入你想问的问题..." rows="3"></textarea>
+      <button id="submitQuestion" class="btn-modal">提交问题</button>
+    </div>
+    <div id="responseBox" class="response-box hidden">
+      <div id="roleResponse"></div>
+      <button id="backToGame" class="btn-modal">返回游戏</button>
+    </div>
+  </div>
+</div>
